@@ -7,7 +7,7 @@
 | iGPU | Iris Pro 580 with Quick Sync (`/dev/dri/renderD128`, group `render`) |
 | RAM | 16 GB (15 GiB usable), 8 GB swap |
 | Disk | 1× 250 GB SATA SSD (EDGE CLX600), LVM: `root` 68 GB, `data` thin pool 137 GB |
-| Network | `nic0` wired → bridge `vmbr0`. Wi-Fi `wlp3s0` unused |
+| Network | `nic0` (1 GbE) → bridge `vmbr0`, cabled to UDR7 port 1. Wi-Fi `wlp3s0` unused |
 | Hostname / IP | `skull` / `192.168.1.12/24`, gateway `192.168.1.1` (static) |
 | Proxmox VE | 9.2.2, kernel 7.0.2-6-pve, Debian 13 "trixie" |
 | Web UI | `https://192.168.1.12:8006` |

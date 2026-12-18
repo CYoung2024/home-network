@@ -7,7 +7,7 @@
 | RAM | 4 GB, soldered, not upgradable |
 | Drives | 2 bays, **RAID 1**. Drive sizes / models: `TODO` (Storage & Snapshots) |
 | OS | QTS 5.2.11.3683 |
-| Network | 1× 1 GbE + 1× 2.5 GbE. Which one is plugged in: `TODO` |
+| Network | 1× 1 GbE + 1× 2.5 GbE. The 2.5 GbE port goes to UDR7 port 2 |
 
 **Role:** storage only. It's too weak to transcode for Jellyfin, so media is served from here over NFS
 and played/transcoded by the Proxmox box. See the reasoning in [services/jellyfin.md](../services/jellyfin.md).

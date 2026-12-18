@@ -5,11 +5,23 @@
 | | |
 | --- | --- |
 | Model | UniFi Dream Router 7 (UDR7): router + Wi-Fi 7 AP in one |
-| UniFi Network version | `TODO` (Settings → System) |
+| Firmware | UniFi OS 6.0.19, Network 11.1.61 (both up to date as of 2026-12-17) |
 | LAN gateway / DNS | `192.168.1.1` |
-| ISP | Verizon Fios, on WAN1 |
+| ISP | Verizon Fios on WAN (port 4), DHCP from Verizon. IPv6 on WAN via router advertisement; LANs are IPv4 only |
+| Remote management | unifi.ui.com (Site Manager) |
+| Wi-Fi defaults | "Conservative" channel widths: 5 GHz 40 MHz, 6 GHz 160 MHz |
 
-Other UniFi gear (switches, extra APs): `TODO`, or none.
+No other UniFi gear: the UDR7 is the only router, switch and access point.
+
+## Wired ports (UDR7)
+
+| Port | Connected to | Speed | Native VLAN | PoE |
+| --- | --- | --- | --- | --- |
+| 1 | Proxmox host `skull` (NUC) | 1 GbE | Trusted | PoE out on (unused, NUC isn't PoE powered) |
+| 2 | QNAP TS-216G (its 2.5 GbE port) | 2.5 GbE | Trusted | — |
+| 4 | WAN: Verizon Fios ONT | 1 GbE | — | — |
+
+Ports in use allow all tagged VLANs. The UDR7's other ports are unused (two) or disabled (one).
 
 ## Networks / VLANs
 
@@ -27,7 +39,7 @@ DHCP range on Trusted: `TODO` (Settings → Networks → Trusted). Static IPs be
 | --- | --- | --- | --- |
 | `/home/cy` | Trusted (native) | 2.4 / 5 / 6 GHz | WPA2/WPA3 |
 | `YoungGuest` | Guest | 2.4 / 5 / 6 GHz | WPA2/WPA3 |
-| `TODO: IoT SSID name` | IOT | 2.4 / 5 GHz (6 GHz off for device compatibility) | WPA2/WPA3 |
+| `YoungIoT` | IOT | 2.4 / 5 GHz (6 GHz off for device compatibility) | WPA2/WPA3 |
 
 ## Global network settings
 
@@ -92,6 +104,10 @@ Verified 2026-12-17: the TV can reach Jellyfin and nothing else on Trusted.
 | `192.168.1.21` | LXC 110 `task-tracker` | Static in the LXC's `net0` |
 | `192.168.1.22` | LXC 100 `jellyfin` | Static in the LXC's `net0` |
 
+Other Trusted clients (DHCP): `BEAST` (Windows desktop, Wi-Fi 6 on 6 GHz) and `Pixel` (phone, Wi-Fi 7 on 6 GHz).
+
+In UniFi the Jellyfin LXC shows up by its MAC address. `TODO`: rename that client to `jellyfin`.
+
 Planned: qBittorrent LXC at `192.168.1.23` (see [plans/torrent-vpn.md](../plans/torrent-vpn.md)).
 
 ## Fixed IPs (IOT)
@@ -106,6 +122,8 @@ Planned: qBittorrent LXC at `192.168.1.23` (see [plans/torrent-vpn.md](../plans/
 | --- | --- | --- | --- |
 | WireGuard Server 1 | WireGuard | `192.168.4.0/24` | UDP 51820 |
 | Teleport | UniFi Teleport | `192.168.3.0/24` | — |
+
+WireGuard clients: `pixel` (`192.168.4.7`) and `thinkpad` (`192.168.4.6`).
 
 Either one puts me on the LAN from outside, and Fios gives a real public IP (no CGNAT), so these work without extra tools. The Task Tracker has no login, so the VPN is the
 only way to reach it remotely.
