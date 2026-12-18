@@ -1,0 +1,81 @@
+# Jellyfin
+
+| | |
+| --- | --- |
+| Host | Proxmox `skull`, LXC **101** `jellyfin` |
+| OS | Debian `TODO: 12 or 13?`, unprivileged container |
+| Resources | 4 cores, 4096 MB RAM, 20 GB disk |
+| Web UI / apps | `http://TODO-container-ip:8096` (8920 = HTTPS, unused) |
+| Media | QNAP `/Public/media` → host `/mnt/media` → container `/media` (read-only) |
+| Transcoding | Intel Quick Sync (QSV) on the Iris Pro 580 |
+
+## Why Proxmox and not the QNAP
+
+The TS-216G has a low-power ARM CPU and 4 GB of soldered RAM, and Jellyfin can't reliably use its
+video engine. The i7-6770HQ has Quick Sync, which handles H.264 and 8-bit HEVC in hardware.
+The NAS stays a NAS.
+
+**Limitation:** Skylake can't fully decode **10-bit HEVC** (most 4K HDR files). If a client can't
+direct-play those, the transcode lands on the CPU and may stutter. Use clients that direct-play 4K
+(Shield, Apple TV, recent TV apps) or keep 1080p versions.
+
+## Container config
+
+`/etc/pve/lxc/101.conf` (the relevant lines):
+
+```
+mp0: /mnt/media,mp=/media,ro=1
+dev0: /dev/dri/renderD128,gid=TODO
+```
+
+`gid` must match the `render` group **inside** the container: `getent group render`.
+
+Network: `net0` on bridge `vmbr0`, IPv4 `TODO: DHCP or static`. (When first created it was left
+on Static with no address, so `eth0` was DOWN; see [troubleshooting](../docs/troubleshooting.md).)
+
+## Install (inside the container)
+
+```bash
+apt update && apt install -y curl
+curl -fsSL https://repo.jellyfin.org/install-debuntu.sh | bash
+usermod -aG render jellyfin
+
+# check hardware acceleration: should list the iHD driver + H264/HEVC profiles
+/usr/lib/jellyfin-ffmpeg/vainfo --display drm --device /dev/dri/renderD128
+
+# check media is visible to the service user
+sudo -u jellyfin ls /media      # Movies  TV
+```
+
+## Libraries
+
+| Library | Type | Folder |
+| --- | --- | --- |
+| Movies | Movies | `/media/Movies` |
+| Shows | Shows | `/media/TV` |
+
+## Playback settings
+
+**Dashboard → Playback → Transcoding**
+
+- Hardware acceleration: **Intel QuickSync (QSV)**
+- Hardware decoding: **H264, HEVC, MPEG2, VC1, VP8**
+- Left **off**: HEVC 10bit, VP9 10bit, AV1 (not supported on Skylake), low-power encoders, HEVC encoding
+- Tone mapping: on (OpenCL)
+
+## Checking it works
+
+Play a 1080p H.264 file and drop the player quality to 720p / 4 Mbps to force a transcode.
+On the host, `intel_gpu_top` should show the **Video** engine busy while CPU stays low.
+
+## Users and clients
+
+`TODO`: Jellyfin accounts, which devices/apps use it.
+
+## Rebuild checklist
+
+1. NFS mount on host (see [proxmox.md](../docs/proxmox.md)), `ls /mnt/media` shows files
+2. Create LXC, add `mp0` and `dev0` lines, fix `gid`
+3. Install Jellyfin, add `jellyfin` to `render`
+4. Restore config, or re-add libraries and transcoding settings above
+5. Snapshot the container
