@@ -16,7 +16,7 @@ Other UniFi gear (switches, extra APs): `TODO`, or none.
 | Name | VLAN | Subnet | DHCP | Purpose |
 | --- | --- | --- | --- | --- |
 | Trusted | 1 (native) | `192.168.1.0/24` | Server on UDR7 | My devices, NAS, Proxmox and its containers |
-| IOT | 2 | `192.168.2.0/24` | Server on UDR7 | Smart-home devices (empty for now) |
+| IOT | 2 | `192.168.2.0/24` | Server on UDR7 | TVs and smart-home devices: Android TV |
 | Guest | 3 | `192.168.9.0/24` | Server on UDR7 | Guest Wi-Fi |
 
 DHCP range on Trusted: `TODO` (Settings → Networks → Trusted). Static IPs below should sit outside it.
@@ -27,6 +27,35 @@ DHCP range on Trusted: `TODO` (Settings → Networks → Trusted). Static IPs be
 | --- | --- | --- | --- |
 | `/home/cy` | Trusted (native) | 2.4 / 5 / 6 GHz | WPA2/WPA3 |
 | `YoungGuest` | Guest | 2.4 / 5 / 6 GHz | WPA2/WPA3 |
+| `TODO: IoT SSID name` | IOT | 2.4 / 5 GHz (6 GHz off for device compatibility) | WPA2/WPA3 |
+
+## Global network settings
+
+**Settings → Networks** (below the networks table)
+
+| Setting | Value | Notes |
+| --- | --- | --- |
+| Default Security Posture | Allow All | Networks can reach each other unless a zone/policy blocks it. Leave as is; isolate with zones instead. |
+| Gateway mDNS Proxy | Auto | Passes mDNS between networks, so casting from Trusted to the TV on IOT works. If not, switch to Custom: Trusted + IOT, Google Cast. |
+| IGMP Snooping | Off | |
+| Spanning Tree | RSTP | |
+| Rogue DHCP Server Detection | On | |
+
+## Firewall zones
+
+> `TODO`: IOT is **not isolated yet**. With *Allow All*, the TV can reach everything on Trusted.
+
+Plan (**Settings → Zones**, then **Policy Table → Create New Policy → Firewall**):
+
+1. Create an **IoT** zone and move the IOT network into it (IoT → Internal is blocked by default).
+2. Allow the TV to reach Jellyfin only:
+
+| Name | Source | Destination | Port | Action |
+| --- | --- | --- | --- | --- |
+| IoT to Jellyfin | IoT zone, IOT network | Internal, `192.168.1.22` | TCP 8096 | Allow |
+
+Jellyfin's auto-discovery is a broadcast and won't cross VLANs, so on IOT devices enter the
+server by address: `http://192.168.1.22:8096`.
 
 ## Fixed IPs (Trusted)
 
@@ -47,7 +76,7 @@ Planned: qBittorrent LXC at `192.168.1.23` (see [plans/torrent-vpn.md](../plans/
 | WireGuard Server 1 | WireGuard | `192.168.4.0/24` | UDP 51820 |
 | Teleport | UniFi Teleport | `192.168.3.0/24` | — |
 
-Either one puts me on the LAN from outside. The Task Tracker has no login, so the VPN is the
+Either one puts me on the LAN from outside, and Fios gives a real public IP (no CGNAT), so these work without extra tools. The Task Tracker has no login, so the VPN is the
 only way to reach it remotely.
 
 ## Port forwards
