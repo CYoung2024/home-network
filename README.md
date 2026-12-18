@@ -35,7 +35,6 @@ Internet: Verizon Fios on WAN1.
 - [ ] Jellyfin LXC 100: turn on start-at-boot
 - [ ] QNAP: decide on backups (RAID 1 is not a backup)
 - [x] UniFi: put IOT in its own zone and allow only Jellyfin
-- [ ] UniFi: give the Android TV a fixed IP (`192.168.2.20`) so the Jellyfin rule keeps matching
 
 ## How it fits together
 

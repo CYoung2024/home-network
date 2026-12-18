@@ -76,7 +76,7 @@ So IOT devices get internet and can talk to the gateway (DHCP/DNS), and nothing 
 Verified 2026-12-17: the TV can reach Jellyfin and nothing else on Trusted.
 
 **Notes**
-- The rule matches the TV's IP, so `192.168.2.20` must stay fixed: `TODO` set a Fixed IP for the TV in UniFi.
+- The rule matches the TV's IP; `192.168.2.20` is a Fixed IP reservation in UniFi, so it won't change.
 - Internal → IOT is **blocked**, so phones on Trusted can't start connections to the TV. If casting
   from a phone stops working, add an *Allow* policy Internal → IOT (return traffic is fine either way).
 - Jellyfin's auto-discovery is a broadcast and won't cross VLANs, so on IOT devices enter the
@@ -93,6 +93,12 @@ Verified 2026-12-17: the TV can reach Jellyfin and nothing else on Trusted.
 | `192.168.1.22` | LXC 100 `jellyfin` | Static in the LXC's `net0` |
 
 Planned: qBittorrent LXC at `192.168.1.23` (see [plans/torrent-vpn.md](../plans/torrent-vpn.md)).
+
+## Fixed IPs (IOT)
+
+| IP | Device | How it's fixed |
+| --- | --- | --- |
+| `192.168.2.20` | Android TV | Fixed IP reservation in UniFi |
 
 ## VPN servers (remote access)
 
