@@ -43,19 +43,44 @@ DHCP range on Trusted: `TODO` (Settings → Networks → Trusted). Static IPs be
 
 ## Firewall zones
 
-> `TODO`: IOT is **not isolated yet**. With *Allow All*, the TV can reach everything on Trusted.
+Zone-based firewall (**Settings → Zones**).
 
-Plan (**Settings → Zones**, then **Policy Table → Create New Policy → Firewall**):
+| Zone | Networks / interfaces |
+| --- | --- |
+| Internal | Trusted |
+| External | Internet 1, Internet 2 |
+| VPN | WireGuard Server 1 |
+| Hotspot | Guest |
+| IOT (custom) | IOT |
 
-1. Create an **IoT** zone and move the IOT network into it (IoT → Internal is blocked by default).
-2. Allow the TV to reach Jellyfin only:
+### Zone matrix (source → destination)
 
-| Name | Source | Destination | Port | Action |
-| --- | --- | --- | --- | --- |
-| IoT to Jellyfin | IoT zone, IOT network | Internal, `192.168.1.22` | TCP 8096 | Allow |
+| From \ To | Internal | External | Gateway | VPN | Hotspot | DMZ | IOT |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Internal** | Allow | Allow | Allow | Allow | Allow | Allow | **Block** |
+| **External** | Return | Return | Return | Return | Return | Return | Return |
+| **Gateway** | Allow | Allow | — | Allow | Allow | Allow | Allow |
+| **VPN** | Allow | Allow | Allow | Allow | Allow | Allow | **Block** |
+| **Hotspot** | Block | Allow | Return | Block | Block | Block | Block |
+| **DMZ** | Return | Allow | Return | Return | Block | Block | Block |
+| **IOT** | **Block** | Allow | Allow | Block | Block | Block | Block |
 
-Jellyfin's auto-discovery is a broadcast and won't cross VLANs, so on IOT devices enter the
-server by address: `http://192.168.1.22:8096`.
+So IOT devices get internet and can talk to the gateway (DHCP/DNS), and nothing else except the rule below.
+
+### Custom policies
+
+| ID | Name | Action | Protocol | Source | Destination | Port |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10000 | Allow TV to reach Jellyfin | Allow | All | IOT `192.168.2.20` (Android TV) | Internal `192.168.1.22` | 8096 |
+
+Verified 2026-12-17: the TV can reach Jellyfin and nothing else on Trusted.
+
+**Notes**
+- The rule matches the TV's IP, so `192.168.2.20` must stay fixed: `TODO` set a Fixed IP for the TV in UniFi.
+- Internal → IOT is **blocked**, so phones on Trusted can't start connections to the TV. If casting
+  from a phone stops working, add an *Allow* policy Internal → IOT (return traffic is fine either way).
+- Jellyfin's auto-discovery is a broadcast and won't cross VLANs, so on IOT devices enter the
+  server by address: `http://192.168.1.22:8096`.
 
 ## Fixed IPs (Trusted)
 

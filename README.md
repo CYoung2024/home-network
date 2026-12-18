@@ -34,7 +34,8 @@ Internet: Verizon Fios on WAN1.
 - [ ] Proxmox: set up a backup job (there are none)
 - [ ] Jellyfin LXC 100: turn on start-at-boot
 - [ ] QNAP: decide on backups (RAID 1 is not a backup)
-- [ ] UniFi: put IOT in its own zone and allow only Jellyfin (TV can currently reach all of Trusted)
+- [x] UniFi: put IOT in its own zone and allow only Jellyfin
+- [ ] UniFi: give the Android TV a fixed IP (`192.168.2.20`) so the Jellyfin rule keeps matching
 
 ## How it fits together
 
@@ -67,5 +68,5 @@ docs/troubleshooting.md   problems I've hit and what fixed them
 
 | Date | Change |
 | --- | --- |
-| 2026-12-17 | Created IoT Wi-Fi, moved Android TV to IOT. Documented UniFi global settings, zone plan, Tailscale decision. |
+| 2026-12-17 | Created IoT Wi-Fi, moved Android TV to IOT, isolated IOT in its own zone with one allow rule to Jellyfin. Documented UniFi global settings, zone plan, Tailscale decision. |
 | 2026-12-17 | Enabled NFS on QNAP, mounted media on Proxmox, built Jellyfin LXC 100 with Quick Sync. Started this repo and filled it from `collect-proxmox.sh` + UniFi/QNAP screens. |

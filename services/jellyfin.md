@@ -73,7 +73,7 @@ On the host, `intel_gpu_top` should show the **Video** engine busy while CPU sta
 
 | Device | Network | How it connects |
 | --- | --- | --- |
-| Android TV | IOT (`192.168.2.x`) | Jellyfin app, server entered as `http://192.168.1.22:8096` (no auto-discovery across VLANs) |
+| Android TV | IOT (`192.168.2.20`), allowed by UniFi policy 10000 | Jellyfin app, server entered as `http://192.168.1.22:8096` (no auto-discovery across VLANs) |
 
 `TODO`: Jellyfin accounts, other devices.
 
