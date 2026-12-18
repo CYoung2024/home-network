@@ -30,11 +30,10 @@ Internet: Verizon Fios on WAN1.
 
 ### Open to-dos
 
-- [ ] Proxmox: disable enterprise repos, add `pve-no-subscription` (still not done, see [proxmox.md](docs/proxmox.md#package-repositories))
-- [ ] Proxmox: set up a backup job (there are none)
-- [ ] Jellyfin LXC 100: turn on start-at-boot
-- [ ] QNAP: decide on backups (RAID 1 is not a backup)
-- [x] UniFi: put IOT in its own zone and allow only Jellyfin
+- Proxmox: disable enterprise repos, add `pve-no-subscription` (still not done, see [proxmox.md](docs/proxmox.md#package-repositories))
+- Proxmox: set up a backup job (there are none)
+- Jellyfin LXC 100: turn on start-at-boot
+- QNAP: decide on backups (RAID 1 is not a backup)
 
 ## How it fits together
 
@@ -60,7 +59,6 @@ docs/          one page per physical device + the network itself
 services/      one page per thing I run, with how to rebuild it
 plans/         things not built yet
 scripts/       read-only helpers that collect inventory
-docs/troubleshooting.md   problems I've hit and what fixed them
 ```
 
 ## Change log

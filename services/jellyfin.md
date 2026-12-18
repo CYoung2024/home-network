@@ -31,8 +31,7 @@ net0: name=eth0,bridge=vmbr0,firewall=1,gw=192.168.1.1,ip=192.168.1.22/24,type=v
 
 `gid=992` is the `render` group **inside** the container (`getent group render`).
 
-Network: static `192.168.1.22/24` on `vmbr0`, gateway `192.168.1.1`. (When first created it was left
-on Static with no address, so `eth0` was DOWN; see [troubleshooting](../docs/troubleshooting.md).)
+Network: static `192.168.1.22/24` on `vmbr0`, gateway `192.168.1.1`.
 
 ## Install (inside the container)
 
@@ -63,6 +62,16 @@ sudo -u jellyfin ls /media      # Movies  TV
 - Hardware decoding: **H264, HEVC, MPEG2, VC1, VP8**
 - Left **off**: HEVC 10bit, VP9 10bit, AV1 (not supported on Skylake), low-power encoders, HEVC encoding
 - Tone mapping: on (OpenCL)
+
+## If `/media` is empty
+
+Check each layer in order:
+
+1. Host: `ls /mnt/media` should show `Movies  TV`. If not, `mount -a` (see [proxmox.md](../docs/proxmox.md#nfs-mount-from-the-qnap)).
+2. Host: `pct config 100 | grep mp0` should show the bind mount.
+3. Container: `sudo -u jellyfin ls /media`.
+
+A container only sees a host mount that existed when it started, so after fixing the host mount, `pct reboot 100`.
 
 ## Checking it works
 

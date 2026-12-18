@@ -31,10 +31,10 @@ Media layout (Jellyfin expects movies and shows in separate folders):
 
 **Control Panel → Network & File Services → Win/Mac/NFS/WebDAV → NFS Service**
 
-- [x] Enable Network File System (NFS) service
-- [x] NFSv2 and NFSv3 (needed for `showmount -e` to work)
-- [x] NFSv4
-- [ ] NFSv4.1, RDMA: off
+- Enable Network File System (NFS) service: **on**
+- NFSv2 and NFSv3: **on** (`showmount -e` only works over v3)
+- NFSv4: **on**
+- NFSv4.1, RDMA: off
 - Advanced options: defaults
 
 **Privilege → Shared Folders → Public → Edit Shared Folder Permissions → NFS host access**
@@ -50,6 +50,10 @@ showmount -e 192.168.1.11
 # Export list for 192.168.1.11:
 # /Public 192.168.1.12
 ```
+
+Mount paths must match this list exactly (case-sensitive). Media is a subfolder of the export:
+`192.168.1.11:/Public/media`. A path that isn't exported, or a host that isn't listed, gives
+`mount.nfs: access denied by server`.
 
 ## Backups
 
