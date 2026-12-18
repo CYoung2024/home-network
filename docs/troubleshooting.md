@@ -22,6 +22,6 @@ Diagnose with `ip a`, `ip route`, `ping 1.1.1.1`, `cat /etc/resolv.conf`.
 
 ## Jellyfin shows nothing under `/media`
 **Cause:** the NFS line was never added to `/etc/fstab`, so `/mnt/media` on the host was empty.
-**Fix:** add the fstab line, `systemctl daemon-reload && mount -a`, then `pct reboot 101`
+**Fix:** add the fstab line, `systemctl daemon-reload && mount -a`, then `pct reboot 100`
 (a container only sees a host mount that existed when it started).
-Check in order: host `ls /mnt/media` → `pct config 101 | grep mp0` → container `sudo -u jellyfin ls /media`.
+Check in order: host `ls /mnt/media` → `pct config 100 | grep mp0` → container `sudo -u jellyfin ls /media`.

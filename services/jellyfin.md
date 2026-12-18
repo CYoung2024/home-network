@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| Host | Proxmox `skull`, LXC **101** `jellyfin` |
-| OS | Debian `TODO: 12 or 13?`, unprivileged container |
-| Resources | 4 cores, 4096 MB RAM, 20 GB disk |
-| Web UI / apps | `http://TODO-container-ip:8096` (8920 = HTTPS, unused) |
+| Host | Proxmox `skull`, LXC **100** `jellyfin` |
+| OS | Debian 13 (trixie), unprivileged, `nesting=1` |
+| Resources | 4 cores, 4096 MB RAM, 4096 MB swap, 20 GB disk on `local-lvm` |
+| Web UI / apps | `http://192.168.1.22:8096` (8920 = HTTPS, unused) |
 | Media | QNAP `/Public/media` → host `/mnt/media` → container `/media` (read-only) |
 | Transcoding | Intel Quick Sync (QSV) on the Iris Pro 580 |
 
@@ -21,16 +21,17 @@ direct-play those, the transcode lands on the CPU and may stutter. Use clients t
 
 ## Container config
 
-`/etc/pve/lxc/101.conf` (the relevant lines):
+`/etc/pve/lxc/100.conf` (the relevant lines):
 
 ```
 mp0: /mnt/media,mp=/media,ro=1
-dev0: /dev/dri/renderD128,gid=TODO
+dev0: /dev/dri/renderD128,gid=992
+net0: name=eth0,bridge=vmbr0,firewall=1,gw=192.168.1.1,ip=192.168.1.22/24,type=veth
 ```
 
-`gid` must match the `render` group **inside** the container: `getent group render`.
+`gid=992` is the `render` group **inside** the container (`getent group render`).
 
-Network: `net0` on bridge `vmbr0`, IPv4 `TODO: DHCP or static`. (When first created it was left
+Network: static `192.168.1.22/24` on `vmbr0`, gateway `192.168.1.1`. (When first created it was left
 on Static with no address, so `eth0` was DOWN; see [troubleshooting](../docs/troubleshooting.md).)
 
 ## Install (inside the container)
@@ -71,6 +72,14 @@ On the host, `intel_gpu_top` should show the **Video** engine busy while CPU sta
 ## Users and clients
 
 `TODO`: Jellyfin accounts, which devices/apps use it.
+
+## Start on boot
+
+LXC 100 does **not** have `onboot: 1` yet, so Jellyfin stays off after a host reboot. Fix:
+
+```bash
+pct set 100 -onboot 1 -startup order=2,up=30
+```
 
 ## Rebuild checklist
 

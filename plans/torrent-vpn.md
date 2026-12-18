@@ -13,7 +13,7 @@
 - Add the VPN provider as a **WireGuard VPN client** on the gateway.
 - **Settings → Policy Table → Create New Policy → Route** (Network 9.4), or
   **Settings → Policy Engine → Policy-Based Routes** (9.3):
-  interface = the VPN tunnel, **kill switch on**, source = the qBittorrent LXC's IP, destination = any.
+  interface = the VPN tunnel, **kill switch on**, source = the qBittorrent LXC (planned `192.168.1.23`), destination = any. UDR7 supports this.
 - qBittorrent runs in its **own LXC on Proxmox** so it has its own IP to route by.
   (On the QNAP it would share the NAS's IP, sending all NAS traffic through the VPN.)
 - Needs a **read-write** NFS export to `192.168.1.12` and UID/GID mapping for the unprivileged LXC.

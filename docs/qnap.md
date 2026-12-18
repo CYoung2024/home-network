@@ -5,9 +5,9 @@
 | IP | `192.168.1.11` |
 | CPU | 4-core ARM Cortex-A55 2.0 GHz, Mali-G52 GPU |
 | RAM | 4 GB, soldered, not upgradable |
-| Drives | 2 bays: `TODO: sizes, models, RAID 1 or single?` |
-| OS | QTS `TODO: version` |
-| Network | 1× 1 GbE + 1× 2.5 GbE. Plugged into: `TODO` |
+| Drives | 2 bays, **RAID 1**. Drive sizes / models: `TODO` (Storage & Snapshots) |
+| OS | QTS 5.2.11.3683 |
+| Network | 1× 1 GbE + 1× 2.5 GbE. Which one is plugged in: `TODO` |
 
 **Role:** storage only. It's too weak to transcode for Jellyfin, so media is served from here over NFS
 and played/transcoded by the Proxmox box. See the reasoning in [services/jellyfin.md](../services/jellyfin.md).
@@ -17,7 +17,7 @@ and played/transcoded by the Proxmox box. See the reasoning in [services/jellyfi
 | Share | Path on NAS | Contents |
 | --- | --- | --- |
 | Public | `/Public` | `media/` (Movies, TV), `@Recycle` |
-| `TODO` | | |
+| `TODO` (others?) | | |
 
 Media layout (Jellyfin expects movies and shows in separate folders):
 
@@ -53,5 +53,5 @@ showmount -e 192.168.1.11
 
 ## Backups
 
-`TODO`: what's backed up, to where (HBS 3, USB drive, cloud?), and how often.
-A 2-bay RAID 1 is **not** a backup.
+`TODO`: nothing yet. RAID 1 protects against one drive dying, **not** against deletion, ransomware
+or the NAS failing. Options: HBS 3 to a USB drive, or to cloud storage for the irreplaceable stuff.
