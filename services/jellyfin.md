@@ -5,7 +5,7 @@
 | Host | Proxmox `skull`, LXC **100** `jellyfin` |
 | OS | Debian 13 (trixie), unprivileged, `nesting=1` |
 | Resources | 4 cores, 4096 MB RAM, 4096 MB swap, 20 GB disk on `local-lvm` |
-| Web UI / apps | `http://192.168.1.22:8096` (8920 = HTTPS, unused) |
+| Web UI / apps | `http://192.168.1.22:8096` (also `http://jellyfin.lan:8096` via UDR7 local DNS; 8920 = HTTPS, unused) |
 | Media | QNAP `/Public/media` → host `/mnt/media` → container `/media` (read-only) |
 | Transcoding | Intel Quick Sync (QSV) on the Iris Pro 580 |
 
@@ -31,7 +31,8 @@ net0: name=eth0,bridge=vmbr0,firewall=1,gw=192.168.1.1,ip=192.168.1.22/24,type=v
 
 `gid=992` is the `render` group **inside** the container (`getent group render`).
 
-Network: static `192.168.1.22/24` on `vmbr0`, gateway `192.168.1.1`.
+Network: static `192.168.1.22/24` on `vmbr0`, gateway `192.168.1.1`. It is also a Fixed IP
+reservation in UniFi, with the local DNS name `jellyfin.lan` (see [network.md](../docs/network.md#dns)).
 
 ## Install (inside the container)
 

@@ -20,8 +20,8 @@ Internet: Verizon Fios on WAN1.
 
 | Service | Runs on | Address | Docs |
 | --- | --- | --- | --- |
-| Jellyfin | LXC `100` `jellyfin` | `http://192.168.1.22:8096` | [services/jellyfin.md](services/jellyfin.md) |
-| Task Tracker | LXC `110` `task-tracker` (Docker) | `http://192.168.1.21` | [services/task-tracker.md](services/task-tracker.md) |
+| Jellyfin | LXC `100` `jellyfin` | `http://192.168.1.22:8096` / `http://jellyfin.lan:8096` | [services/jellyfin.md](services/jellyfin.md) |
+| Task Tracker | LXC `110` `task-tracker` (Docker) | `http://192.168.1.21` / `http://task.lan` | [services/task-tracker.md](services/task-tracker.md) |
 
 ### Planned
 
@@ -67,3 +67,4 @@ scripts/       read-only helpers that collect inventory
 | --- | --- |
 | 2026-12-17 | Created IoT Wi-Fi, moved Android TV to IOT, isolated IOT in its own zone with one allow rule to Jellyfin. Documented UniFi global settings, zone plan, Tailscale decision. |
 | 2026-12-17 | Enabled NFS on QNAP, mounted media on Proxmox, built Jellyfin LXC 100 with Quick Sync. Started this repo and filled it from `collect-proxmox.sh` + UniFi/QNAP screens. |
+| 2026-12-24 | Reconciled UniFi docs with the live UDR7: DHCP pools, fixed-IP reservations, port/Wi-Fi details, Jellyfin client name, local DNS records, no port forwards, and custom firewall policies. |
