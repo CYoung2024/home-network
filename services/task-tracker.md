@@ -3,16 +3,16 @@
 Personal daily-routine / to-do app with Discord reminders.
 Code: <https://github.com/CYoung2024/Task-Tracker>
 
-| | |
-| --- | --- |
-| Host | Proxmox `skull`, LXC **110** `task-tracker` |
-| OS | Debian 13, unprivileged, `nesting=1,keyctl=1` (needed for Docker in LXC) |
-| Resources | 1 core, 1 GB RAM, 512 MB swap, 8 GB disk; starts on boot |
-| How it runs | Docker Compose, container `task-tracker-tasks-1`, restart `unless-stopped` |
-| Address | `http://192.168.1.21` (host port 80 → container 3000) |
-| Public name | `APP_URL` = `https://personal.charlestackyoung.com` `TODO: confirm, and how HTTPS is done` |
-| Data | SQLite at `data/tasks.db` in the checkout: `TODO: path on the LXC` |
-| Outbound | Needs internet access to `discord.com` for reminders |
+|             |                                                                                                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Host        | Proxmox `skull`, LXC **110** `task-tracker`                                                                                                                                          |
+| OS          | Debian 13, unprivileged, `nesting=1,keyctl=1` (needed for Docker in LXC)                                                                                                             |
+| Resources   | 1 core, 1 GB RAM, 512 MB swap, 8 GB disk; starts on boot                                                                                                                             |
+| How it runs | Docker Compose, container `task-tracker-tasks-1`, restart `unless-stopped`                                                                                                           |
+| Address     | `http://192.168.1.21` / `http://task.lan` (host port 80 → container 3000)                                                                                                            |
+| Public name | `APP_URL` = `https://personal.charlestackyoung.com` — currently not resolvable publicly and not a UDR7 DNS record (checked 2026-12-24); `TODO: set up HTTPS/reverse proxy or tunnel` |
+| Data        | SQLite at `data/tasks.db` in the checkout: `TODO: path on the LXC`                                                                                                                   |
+| Outbound    | Needs internet access to `discord.com` for reminders                                                                                                                                 |
 
 ## Security
 
